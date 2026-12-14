@@ -1,7 +1,8 @@
 
 import pylab as pl
 import numpy as np
-
+import ex5_1_particle_movement
+from ex5_1_particle_movement import trapezoidal_integral
 
 def func1(x):
     return x**4 - 2 * x + 1
@@ -30,13 +31,10 @@ def simpsons_integral(func, x_values):
 
     return (h / 3) * int_value
 
+x_values = np.linspace(0, 2, 11)
+y_values = func1(x_values)
+result_simpson = simpsons_integral(func1, x_values)
+result_trapezoidal = trapezoidal_integral(x_values, func1(x_values))[0]
+print((result_trapezoidal - result_simpson) / result_simpson)
 
-y = simpsons_integral(func1, np.linspace(0, 2, 101))
-print(y)
 
-pl.plot(
-    np.array(range(-20, 20)),
-    func1(np.array(range(-20, 20)))
-)
-
-# pl.show()
